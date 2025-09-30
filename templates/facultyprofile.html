@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-teal-50 min-h-screen flex flex-col">
+
+    <header class="bg-green-700 text-white text-center py-6 shadow-md">
+        <h1 class="text-3xl font-bold">ABC College of Engineering and Technology</h1>
+    </header>
+
+    <main class="flex-grow p-6">
+        <h1 class="text-3xl font-bold text-green-700 mb-6 text-center">My Profile</h1><div class="max-w-3xl mx-auto bg-white rounded-xl shadow-xl p-8 mt-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-gray-800 text-lg">
+
+            <div> <span class="font-semibold">Name:</span> {{ name }} </div>
+            <div> <span class="font-semibold">Employee ID:</span> {{ employee_id }} </div>
+            <div> <span class="font-semibold">DoB:</span> {{ dob.strftime('%d-%m-%Y') }} </div>
+            <div> <span class="font-semibold">Phone Number:</span> {{ phone }} </div>
+            <div> <span class="font-semibold">Email:</span> {{ email }} </div>
+            <div> <span class="font-semibold">Department:</span> {{ dept }} </div>
+
+        </div>
+
+        <div class="text-center mt-10">
+            <a href="/faculty_dashboard/{{employee_id}}" class="px-6 py-3 bg-purple-600 text-white rounded-md font-semibold hover:bg-purple-700 transition">
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+    </main>
+    <footer class="bg-green-700 text-white text-center py-4">
+        &copy; 2025 Your Portal. All rights reserved.
+    </footer>
+</body>
+</html>

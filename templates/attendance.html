@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-teal-50 min-h-screen flex flex-col">
+
+    <header class="bg-green-700 text-white text-center py-6 shadow-md">
+        <h1 class="text-3xl font-bold">ABC College of Engineering and Technology</h1>
+    </header>
+
+    <main class="flex-grow p-6">
+        <h1 class="text-3xl font-bold text-green-700 mb-6 text-center">Attendance History</h1><div class="max-w-3xl mx-auto bg-white rounded-xl shadow-xl p-8 mt-10">
+        <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-xl p-8">
+            <div class="flex justify-between text-lg text-gray-700 mb-6">
+
+                <div>
+                    <p><strong>Name: </strong>{{ name }}</p>
+                    <p><strong>Roll Number: </strong>{{ roll_number }}</p>
+                </div>
+                <div class="text-right">
+                    <p><strong>Semester: </strong>{{ semester }}</p>
+                    <p><strong>Total Classes: </strong>30</p>
+                </div>
+            </div>
+
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="text-green-700 text-lg border-b border-gray-300">
+                        <th class="pb-3 text-center">Subject</th>
+                        <th class="pb-3 text-center">Classes Attended</th>
+                        <th class="pb-3 text-center">Percentage</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-800">
+                {% for row in attendance %}
+                      <tr class="border-b border-gray-200">
+                          <td class="py-2 px-4 text-center">{{ row.subject }}</td>
+                          <td class="py-2 px-4 text-center">{{ row.total_present }}</td>
+                          <td class="py-2 px-4 text-center">{{ row.percentage }}</td>
+                      </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="text-center mt-10">
+                <a href="/student_dashboard/{{ roll_number }}" class="px-6 py-3 bg-purple-600 text-white rounded-md font-semibold hover:bg-purple-700 transition">
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-green-700 text-white text-center py-4">
+        &copy; 2025 Your Portal. All rights reserved.
+    </footer>
+</body>
+</html>
+

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mark Attendance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-teal-50 min-h-screen flex flex-col">
+
+    <header class="bg-green-700 text-white text-center py-6 shadow-md">
+        <h1 class="text-3xl font-bold">ABC College of Engineering and Technology</h1>
+    </header>
+
+    <main class="flex-grow p-6">
+        <h1 class="text-3xl font-bold text-green-700 mb-6 text-center">Mark Student Attendance</h1>
+
+        <div class="max-w-xl mx-auto bg-white rounded-xl shadow-xl p-8">
+            {% if alert %}
+            <p class="mb-4 text-green-600 font-semibold text-center">{{ alert }}</p>
+            {% endif %}
+
+
+        <form method="POST" class="space-y-6">
+            <div class="mb-6">
+                <label class="block text-gray-700 font-semibold mb-1 text-center">Select Subject</label>
+                <select name="subject" class="block mx-auto px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400" required>
+                    {% for sub in subjects %}
+                    <option value="{{ sub }}">{{ sub }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+
+<!--        <p class="text-center text-lg text-gray-800 font-semibold mb-6">-->
+<!--            Subject: <span class="text-green-700">{{ subject }}</span>-->
+<!--        </p>-->
+
+
+                <div>
+                    <label class="block font-semibold text-gray-700 mb-1">Student Roll Number</label>
+                    <input type="text" name="roll_number" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400" required>
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-700 mb-1">Class Number (1-30)</label>
+                    <select name="class_number" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400" required>
+                        {% for i in range(1, 31) %}
+                            <option value="CLS{{ i }}">Class {{ i }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-700 mb-1">Status</label>
+                    <select name="status" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400" required>
+                        <option value="P">Present</option>
+                        <option value="A">Absent</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition">
+                    Submit Attendance
+                </button>
+            </form>
+        </div>
+                <div class="text-center mt-10">
+            <a href="/faculty_dashboard/{{employee_id}}" class="px-6 py-3 bg-purple-600 text-white rounded-md font-semibold hover:bg-purple-700 transition">
+                Back to Dashboard
+            </a>
+        </div>
+    </main>
+
+    <footer class="bg-green-700 text-white text-center py-4">
+        &copy; 2025 Your Portal. All rights reserved.
+    </footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Fee Payment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-teal-50 min-h-screen flex flex-col">
+
+    <header class="bg-green-700 text-white text-center py-6 shadow-md">
+        <h1 class="text-3xl font-bold">ABC College of Engineering and Technology</h1>
+    </header>
+
+    <main class="flex-grow p-6">
+         <h2 class="text-3xl font-bold text-green-700 text-center mb-6">Record Payment</h2>
+
+
+    <div class="max-w-md mx-auto bg-white p-8 mt-6 rounded-2xl shadow-xl">
+            {% if message %}
+        <p class="mb-4 text-green-600 font-semibold text-center">{{ message }}</p>
+        {% endif %}
+
+            <form method="POST" action="/admin_dashboard/{{ employee_id }}/update_paid_fee" class="space-y-6">
+
+                <div>
+                    <label for="pay_date" class="block text-sm font-medium text-gray-700">Date of Payment</label>
+                    <input type="date" name="pay_date" id="pay_date" required
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-green-600">
+                </div>
+
+                <div>
+                    <label for="pay_mode" class="block text-sm font-medium text-gray-700">Mode of Payment</label>
+                    <select name="pay_mode" id="pay_mode" required
+                            class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-green-600">
+                        <option value="">Select Mode</option>
+                        <option value="NEFT">Offline</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Bank Loan">Bank Transfer</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="roll_number" class="block text-sm font-medium text-gray-700">Roll Number</label>
+                    <input type="text" name="roll_number" id="roll_number" required
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-green-600">
+                </div>
+
+                <div>
+                    <label for="amt_paid" class="block text-sm font-medium text-gray-700">Amount Paid</label>
+                    <input type="number" name="amt_paid" id="amt_paid" required
+                           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-green-600">
+                </div>
+
+                <div class="text-center">
+                    <button type="submit"
+                            class="px-6 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition font-semibold">
+                        Submit Payment
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-10">
+                <a href="/admin_dashboard/{{ employee_id}}" class="px-6 py-3 bg-purple-600 text-white rounded-md font-semibold hover:bg-purple-700 transition">
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-green-700 text-white text-center py-4">
+        &copy; 2025 Your Portal. All rights reserved.
+    </footer>
+
+</body>
+</html>
